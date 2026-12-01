@@ -1,14 +1,21 @@
-{{- $publisher := dict "@type" "Organization" "name" .Site.Title "url" .Site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("favicon.svg" | absURL)) -}}
+{{- $publisher := dict "@type" "Organization" "name" .Site.Title "url" .Site.BaseURL -}}
 {{- if .IsHome -}}
-{{- $website := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL "inLanguage" "ar-MA" "description" (.Site.Params.description) "publisher" $publisher -}}
-<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+  {{- $website := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL "inLanguage" "ar" "description" .Site.Params.description "publisher" $publisher -}}
+  <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
 {{- else if eq .Section "articles" -}}
-{{- $authorName := .Params.author | default .Site.Params.author -}}
-{{- $article := dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" (.Description | default .Summary | plainify) "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "inLanguage" "ar-MA" "author" (dict "@type" "Person" "name" $authorName) "publisher" $publisher "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "wordCount" .WordCount -}}
-{{- with .Params.tags -}}{{- $article = merge $article (dict "keywords" (delimit . ", ")) -}}{{- end -}}
-{{- with .Params.image -}}{{- $article = merge $article (dict "image" (slice (. | absURL))) -}}{{- end -}}
-<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+  {{- $authorName := .Params.author | default .Site.Params.author -}}
+  {{- $article := dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" (.Description | default .Summary | plainify | htmlUnescape) "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "inLanguage" "ar" "author" (dict "@type" "Person" "name" $authorName) "publisher" $publisher "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "wordCount" .WordCount -}}
+  {{- with .Params.tags -}}{{- $article = merge $article (dict "keywords" .) -}}{{- end -}}
+  {{- with .Params.image -}}{{- $article = merge $article (dict "image" (slice (. | absURL))) -}}{{- end -}}
+  <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "الرئيسية" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" "المقالات" "item" ("/articles/" | absURL)) -}}
+  {{- range $index, $category := .Params.categories -}}
+    {{- $crumbs = append (dict "@type" "ListItem" "position" (add $index 3) "name" $category) $crumbs -}}
+  {{- end -}}
+  {{- $crumbs = append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) $crumbs -}}
+  {{- $breadcrumb := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
+  <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
 {{- else -}}
-{{- $webpage := dict "@context" "https://schema.org" "@type" "WebPage" "name" .Title "description" (.Description | default .Site.Params.description | plainify) "url" .Permalink "inLanguage" "ar-MA" "isPartOf" (dict "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL) -}}
-<script type="application/ld+json">{{ $webpage | jsonify | safeJS }}</script>
+  {{- $webpage := dict "@context" "https://schema.org" "@type" "WebPage" "name" .Title "description" (.Description | default .Site.Params.description | plainify | htmlUnescape) "url" .Permalink "inLanguage" "ar" "isPartOf" (dict "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL) -}}
+  <script type="application/ld+json">{{ $webpage | jsonify | safeJS }}</script>
 {{- end -}}
