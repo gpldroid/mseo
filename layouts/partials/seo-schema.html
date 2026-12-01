@@ -10,9 +10,9 @@
   <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "الرئيسية" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" "المقالات" "item" ("/articles/" | absURL)) -}}
   {{- range $index, $category := .Params.categories -}}
-    {{- $crumbs = append (dict "@type" "ListItem" "position" (add $index 3) "name" $category) $crumbs -}}
+    {{- $crumbs = append $crumbs (dict "@type" "ListItem" "position" (add $index 3) "name" $category) -}}
   {{- end -}}
-  {{- $crumbs = append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) $crumbs -}}
+  {{- $crumbs = append $crumbs (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}
   {{- $breadcrumb := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
   <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
 {{- else -}}
