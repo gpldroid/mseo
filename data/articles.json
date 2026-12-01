@@ -1366,7 +1366,7 @@
   {
     "slug": "xml-sitemap-guide",
     "file": "xml-sitemap-guide.html",
-    "title": "خريطة الموقع XML: طريقة إعداد Sitemap مفيدة لمحركات البحث",
+    "title": "إعداد Sitemap لموقعك: خطوات الإنشاء والاختبار والإرسال",
     "category": "SEO",
     "subcategory": "SEO التقني",
     "tags": [
@@ -1380,11 +1380,11 @@
       "اكتشاف عناوين URL",
       "إرسال sitemap إلى Google"
     ],
-    "description": "دليل عملي لاختيار الصفحات التي تستحق الظهور في خريطة الموقع وإنشائها واختبارها وتجنب الأخطاء.",
+    "description": "تعلم إعداد ملف sitemap.xml لموقعك خطوة بخطوة، واختيار الصفحات المناسبة، والتحقق من الروابط، ونشر الخريطة وإرسالها عبر Google Search Console.",
     "icon": "fa-map",
     "image": "/assets/images/article-thumbnails/xml-sitemap-guide.svg",
     "publishedAt": "2026-10-12",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-01",
     "thumbnail": "/assets/images/article-thumbnails/xml-sitemap-guide.svg",
     "author": "عماد الدين لمراني",
     "authorTitle": "محرر محتوى تقني",
