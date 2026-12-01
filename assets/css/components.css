@@ -147,3 +147,86 @@
   outline:3px solid rgba(18,168,155,.35);
   outline-offset:2px;
 }
+
+
+/* Header layout and search control refinement */
+.header-inner{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) minmax(190px,250px);
+  align-items:center;
+  gap:clamp(.55rem,1.4vw,1.15rem);
+  flex-wrap:initial;
+}
+.brand{min-width:0}
+.brand>span{min-width:0}
+.main-nav{
+  min-width:0;
+  justify-content:center;
+  gap:.1rem;
+  overflow:hidden;
+}
+.main-nav a{padding-inline:clamp(.38rem,.7vw,.68rem);font-size:clamp(.78rem,.9vw,.88rem)}
+.header-actions{width:100%;min-width:0;max-width:none;flex:none}
+.header-search{width:100%;min-width:0}
+.header-search input{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:42px;
+  padding:.5rem .75rem .5rem 2.65rem;
+  border-radius:12px;
+  direction:rtl;
+  text-overflow:ellipsis;
+}
+.header-search-submit,
+.header-actions .header-search-submit{
+  inset-inline-end:auto;
+  inset-inline-start:.32rem;
+  width:34px;
+  height:34px;
+  background:#0f9f8f;
+  border:1px solid #0f9f8f;
+  color:#fff;
+  box-shadow:0 2px 7px rgba(15,159,143,.22);
+}
+.header-search-submit svg{stroke:#fff}
+.header-search-submit:hover{
+  background:#087f74;
+  border-color:#087f74;
+  box-shadow:0 3px 10px rgba(8,127,116,.25);
+}
+@media(max-width:1100px){
+  .header-inner{
+    grid-template-columns:minmax(0,1fr) minmax(190px,260px);
+    gap:.55rem .8rem;
+    padding-block:.65rem;
+  }
+  .main-nav{
+    grid-column:1/-1;
+    grid-row:2;
+    justify-content:flex-start;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    scrollbar-width:none;
+    padding:.1rem 0 .2rem;
+  }
+  .main-nav::-webkit-scrollbar{display:none}
+  .main-nav a{flex:0 0 auto;min-height:40px;padding:.5rem .75rem;font-size:.84rem}
+  .header-actions{grid-column:2;grid-row:1;width:100%}
+  .header-search input{height:40px}
+}
+@media(max-width:520px){
+  .header-inner{grid-template-columns:minmax(0,1fr) minmax(132px,42%);gap:.5rem}
+  .brand{gap:.45rem;font-size:.95rem}
+  .brand small{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .brand-mark{width:36px;height:36px;flex-basis:36px}
+  .header-actions{width:100%}
+  .header-search input{height:39px;padding-inline-start:2.35rem;padding-inline-end:.55rem;font-size:.78rem}
+  .header-search-submit{width:31px;height:31px}
+  .main-nav a{font-size:.8rem;padding-inline:.65rem}
+}
+@media(max-width:360px){
+  .header-inner{grid-template-columns:minmax(0,1fr) minmax(118px,40%)}
+  .brand{font-size:.88rem}
+  .brand small{font-size:.58rem}
+}
