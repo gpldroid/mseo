@@ -17,7 +17,6 @@ summaryLength = 32
 [params]
   description = "فاست سيو منصة عربية تقدم أدلة عملية وأدوات مجانية لتحسين محركات البحث (SEO)، وتطوير المواقع والبرمجة والذكاء الاصطناعي، مع شروحات واضحة قابلة للتطبيق."
   author = "عماد الدين لمراني"
-  defaultSocialImage = "/favicon.svg"
   keywords = ["تحسين محركات البحث", "SEO", "أدوات SEO", "تطوير المواقع", "البرمجة", "الذكاء الاصطناعي"]
   searchConsoleVerification = "2-SUpcRCe1x54zAb_F3oJvBtUvMzUCZkKhUuNQd_UPQ"
 [markup.goldmark.renderer]
