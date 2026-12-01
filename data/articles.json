@@ -1951,17 +1951,17 @@
   {
     "slug": "google-discover-optimization-guide",
     "file": "google-discover-optimization-guide.html",
-    "title": "Google Discover: كيف تهيئ موقعك لزيادة فرص ظهور مقالاتك؟",
+    "title": "قائمة تحسين Google Discover: فحص المقال والصورة قبل النشر",
     "category": "SEO",
     "subcategory": "Google Discover",
     "tags": [
       "Google Discover",
-      "تحسين الظهور في Google Discover",
-      "زيادة زيارات الموقع",
-      "SEO",
+      "قائمة مراجعة SEO",
+      "صور Discover",
+      "تحسين عناوين المقالات",
       "Google Search Console"
     ],
-    "description": "تعرف إلى طرق تحسين الظهور في Google Discover عبر محتوى مفيد وصور كبيرة وعناوين دقيقة وتجربة مستخدم جيدة، مع خطوات القياس في Search Console.",
+    "description": "قائمة عملية لمراجعة مقالات Google Discover قبل النشر: جودة المحتوى، العنوان، الصورة الرئيسية، قابلية الفهرسة، وتجربة الهاتف وقياس النتائج.",
     "icon": "fa-compass",
     "image": "/assets/images/article-thumbnails/google-discover-optimization-guide.svg",
     "thumbnail": "/assets/images/article-thumbnails/google-discover-optimization-guide.svg",
@@ -1970,6 +1970,6 @@
     "author": "عماد الدين لمراني",
     "authorTitle": "محرر محتوى تقني",
     "socialImage": "/assets/images/article-thumbnails/google-discover-optimization-guide.svg",
-    "imageAlt": "صورة توضيحية لمقال: Google Discover: كيف تهيئ موقعك لزيادة فرص ظهور مقالاتك؟"
+    "imageAlt": "قائمة مراجعة لتحسين صورة المقال وعنوانه وقياس ظهوره في Google Discover"
   }
 ]
