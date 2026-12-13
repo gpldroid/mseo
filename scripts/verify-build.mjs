@@ -150,7 +150,7 @@ const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8").catch(() 
 const sitemapArticleCount = (sitemap.match(/<loc>https:\/\/fastseo\.site\/articles\//g) || []).length;
 if (sitemapArticleCount < records.length) failures.push("Sitemap contains only " + sitemapArticleCount + " article URLs; expected at least " + records.length);
 const ads = await readFile(path.join(root, "ads.txt"), "utf8").catch(() => "");
-if (!ads.includes("pub-1849282438800062")) failures.push("AdSense publisher record was not preserved");
+if (!ads.includes("pub-9376381905722589")) failures.push("AdSense publisher record was not preserved");
 const ga = await readFile(path.join(root, "tracking", "google-analytics.js"), "utf8").catch(() => "");
 if (!ga.includes("G-BDHDY9739D")) failures.push("GA4 measurement ID was not preserved");
 if (await exists(path.join(root, "migration"))) failures.push("Migration source files leaked into the public output");
